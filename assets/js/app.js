@@ -71,11 +71,15 @@ document.addEventListener("keydown", e => {
 /* ===== الريل ===== */
 const video = document.getElementById("reel-video");
 const reelFrame = video?.closest(".reel-frame");
-document.getElementById("reel-play")?.addEventListener("click", () => {
+function startReel(){
+  if (!video) return;
   video.muted = false;
   video.controls = true;
-  video.play();
-});
+  const p = video.play();
+  if (p && p.catch) p.catch(() => { video.controls = true; });
+}
+document.getElementById("reel-play")?.addEventListener("click", startReel);
+video?.addEventListener("click", () => { if (video.paused) startReel(); });
 video?.addEventListener("play", () => reelFrame.classList.add("playing"));
 video?.addEventListener("pause", () => reelFrame.classList.remove("playing"));
 video?.addEventListener("ended", () => { reelFrame.classList.remove("playing"); video.controls = false; });
