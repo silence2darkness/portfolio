@@ -21,7 +21,7 @@ function render(filter = "all") {
   shown = filter === "all" ? WORKS.slice() : WORKS.filter(w => w.cat === filter);
   grid.innerHTML = shown.map((w, i) => `
     <button class="item reveal" data-i="${i}" aria-label="افتح ${w.t}">
-      <img src="${w.img}" alt="${w.t}" loading="lazy" decoding="async">
+      <img src="${w.img}" alt="${w.t}" width="${w.w}" height="${w.h}" style="aspect-ratio:${w.w}/${w.h}" decoding="async">
       <span class="item-cap"><b>${w.t}</b><span>${CATS[w.cat] || ""}</span></span>
     </button>`).join("");
   observeReveal();
